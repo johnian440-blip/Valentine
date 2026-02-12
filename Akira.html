@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #8a2be2, #9370db, #d8bfd8);
+            min-height: 100vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            color: #4b0082;
+            padding: 20px;
+        }
+
+        /* Main container for all pages */
+        .page-container {
+            width: 95%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 50px;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 30px;
+            box-shadow: 0 25px 60px rgba(106, 13, 173, 0.3);
+            position: relative;
+            z-index: 10;
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border: 3px solid #9370db;
+        }
+
+        /* Back Navigation */
+        .back-navigation {
+            position: fixed;
+            bottom: 40px;
+            left: 40px;
+            z-index: 1000;
+            display: flex;
+            gap: 20px;
+        }
+
+        .home-navigation {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            z-index: 1000;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-btn {
+            padding: 18px 35px;
+            background: linear-gradient(45deg, #8a2be2, #9370db);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(138, 43, 226, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.12);
+            box-shadow: 0 12px 25px rgba(138, 43, 226, 0.6);
+            background: linear-gradient(45deg, #9370db, #8a2be2);
+        }
+
+        .nav-btn i {
+            font-size: 1.3rem;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5.5rem;
+            margin-bottom: 30px;
+            color: #8a2be2;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.1);
+            letter-spacing: 2px;
+        }
+
+        .main-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            line-height: 1.9;
+            color: #4b0082;
+            font-style: italic;
+        }
+
+        .quote-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.3rem;
+            margin: 40px 0;
+            line-height: 1.6;
+            color: #8a2be2;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 28px 70px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            min-width: 280px;
+            letter-spacing: 1px;
+        }
+
+        #yesBtn {
+            background: linear-gradient(45deg, #8a2be2, #ba55d3);
+            color: white;
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.5);
+            border: 3px solid #dda0dd;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.15);
+            box-shadow: 0 15px 30px rgba(138, 43, 226, 0.7);
+            background: linear-gradient(45deg, #ba55d3, #8a2be2);
+        }
+
+        #noBtn {
+            background: linear-gradient(45deg, #9370db, #d8bfd8);
+            color: #4b0082;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(147, 112, 219, 0.5);
+            border: 3px solid #9370db;
+        }
+
+        #noBtn:hover {
+            background: linear-gradient(45deg, #d8bfd8, #9370db);
+        }
+
+        .heart {
+            font-size: 6rem;
+            color: #8a2be2;
+            margin: 40px 0;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        /* Confetti Ball Container */
+        .confetti-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 5;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .confetti-ball {
+            font-size: 15rem;
+            animation: confettiPop 2s ease-out forwards;
+            opacity: 0;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+        }
+
+        .message {
+            display: none;
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: #8a2be2;
+            margin-top: 50px;
+            animation: fadeIn 2s;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            display: none;
+            animation: fadeIn 1.5s;
+        }
+
+        .gallery-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.5rem;
+            color: #8a2be2;
+            margin-bottom: 60px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            letter-spacing: 1.5px;
+        }
+
+        .gallery-container {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 40px;
+            flex-wrap: nowrap;
+            align-items: stretch;
+        }
+
+        .gallery-item {
+            background: linear-gradient(145deg, #f8f0ff, #e6e6fa);
+            border-radius: 25px;
+            padding: 35px;
+            flex: 1;
+            min-width: 320px;
+            max-width: 380px;
+            box-shadow: 0 20px 40px rgba(147, 112, 219, 0.25);
+            transition: all 0.4s ease;
+            border: 3px solid #d8bfd8;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-20px) scale(1.05);
+            box-shadow: 0 30px 60px rgba(147, 112, 219, 0.4);
+            border-color: #8a2be2;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            border: 4px solid #ba55d3;
+        }
+
+        .gallery-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            line-height: 1.7;
+            color: #4b0082;
+            flex-grow: 1;
+            font-style: italic;
+            padding: 0 10px;
+        }
+
+        .view-more {
+            margin-top: 20px;
+            color: #8a2be2;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 10px;
+            background: rgba(218, 112, 214, 0.1);
+            border-radius: 10px;
+            border: 2px dashed #ba55d3;
+        }
+
+        .back-btn {
+            margin-top: 80px;
+            padding: 25px 60px;
+            background: linear-gradient(45deg, #8a2be2, #9370db);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.7rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            align-self: center;
+            font-weight: 600;
+            letter-spacing: 1px;
+            border: 3px solid #d8bfd8;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 30px rgba(138, 43, 226, 0.5);
+        }
+
+        /* Image Detail Pages */
+        .image-detail-page {
+            display: none;
+            animation: fadeIn 1.5s;
+        }
+
+        .detail-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .detail-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: #8a2be2;
+            text-align: center;
+            letter-spacing: 1.5px;
+        }
+
+        .detail-img {
+            width: 85%;
+            max-width: 900px;
+            height: auto;
+            max-height: 650px;
+            object-fit: contain;
+            border-radius: 25px;
+            box-shadow: 0 25px 50px rgba(147, 112, 219, 0.35);
+            border: 6px solid #ba55d3;
+        }
+
+        .detail-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            line-height: 1.9;
+            color: #4b0082;
+            text-align: center;
+            max-width: 1000px;
+            padding: 40px;
+            background: linear-gradient(145deg, #f8f0ff, #e6e6fa);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            font-style: italic;
+            border: 3px solid #d8bfd8;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.5); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes confettiPop {
+            0% { 
+                transform: scale(0.1) rotate(0deg); 
+                opacity: 0; 
+            }
+            30% { 
+                transform: scale(1.2) rotate(180deg); 
+                opacity: 1; 
+            }
+            70% { 
+                transform: scale(1) rotate(360deg); 
+                opacity: 1; 
+            }
+            100% { 
+                transform: scale(1) rotate(720deg); 
+                opacity: 0; 
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* TABLET VIEW */
+        @media (min-width: 769px) and (max-width: 1200px) {
+            .page-container {
+                width: 98%;
+                padding: 40px;
+            }
+            
+            .gallery-container {
+                flex-wrap: wrap;
+                justify-content: space-around;
+            }
+            .gallery-item {
+                flex: 0 1 calc(50% - 30px);
+                max-width: calc(50% - 30px);
+            }
+            
+            h1 { font-size: 4rem; }
+            .btn { padding: 25px 50px; font-size: 2rem; min-width: 240px; }
+            .nav-btn { padding: 16px 30px; font-size: 1.2rem; }
+        }
+
+        /* MOBILE VIEW */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .page-container {
+                width: 100%;
+                padding: 30px;
+                min-height: 90vh;
+            }
+            
+            .back-navigation {
+                bottom: 20px;
+                left: 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .home-navigation {
+                bottom: 20px;
+                right: 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-btn {
+                padding: 14px 25px;
+                font-size: 1.1rem;
+            }
+            
+            h1 { font-size: 3.5rem; }
+            .main-text { font-size: 1.4rem; }
+            .quote-text { font-size: 1.8rem; }
+            
+            .btn { 
+                padding: 20px 40px; 
+                font-size: 1.8rem; 
+                min-width: 200px; 
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .gallery-container {
+                flex-wrap: wrap;
+            }
+            .gallery-item {
+                width: 100%;
+                max-width: 100%;
+                min-width: auto;
+            }
+            
+            .gallery-title { font-size: 3rem; }
+            .detail-title { font-size: 2.5rem; }
+            .detail-img {
+                width: 95%;
+                max-height: 400px;
+            }
+            .detail-text { font-size: 1.5rem; padding: 25px; }
+            
+            .confetti-ball {
+                font-size: 10rem;
+            }
+            
+            .heart {
+                font-size: 4.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Confetti Ball Container -->
+    <div class="confetti-container" id="confettiContainer">
+        <div class="confetti-ball" id="confettiBall">🎉</div>
+    </div>
+    
+    <!-- Back Navigation (Left Side) -->
+    <div class="back-navigation" id="backNav">
+        <!-- Navigation will be populated by JavaScript -->
+    </div>
+    
+    <!-- Home Navigation (Right Side) -->
+    <div class="home-navigation" id="homeNav">
+        <!-- Navigation will be populated by JavaScript -->
+    </div>
+    
+    <div class="page-container">
+        <!-- PAGE 1: Main Valentine Question -->
+        <div id="page1">
+            <div class="heart">
+                <i class="fas fa-heart"></i>
+            </div>
+            
+            <h1>Hello there love</h1>
+            
+            <p class="main-text">
+                How are you doing today.<br>
+                If you get to see this it means i've completed the project I told you about mami ❤️.I have written down this thing for and am glad you are seeing it right now.<br>
+                I hope it does put a smile on your face my dear.There is a question below here for you.
+            </p>
+            
+            <p class="quote-text">
+                Will you be my Valentine 😚?
+            </p>
+            
+            <div class="buttons">
+                <button class="btn" id="yesBtn">YES! 💜</button>
+                <button class="btn" id="noBtn">Maybe? 💭</button>
+            </div>
+        </div>
+        
+        <!-- PAGE 2: Celebration Message -->
+        <div class="message" id="page2">
+            💜 I am so happy you said yes! I love you! 💜
+        </div>
+
+        <!-- PAGE 3: Gallery Section -->
+        <div class="gallery-section" id="page3">
+            <h2 class="gallery-title">Our Love Story 💜</h2>
+            <div class="gallery-container">
+                <!-- Container 1 -->
+                <div class="gallery-item" data-page="page4">
+                    <img src="pic2.jpg" 
+                         alt="Our Memory 1" class="gallery-img" id="galleryImg1">
+                    <p class="gallery-text" id="galleryText1">
+                        <em>This is among the very first photos I had of you I've kept it safe with me.</em>
+                    </p>
+                    <div class="view-more">Read more →</div>
+                </div>
+                
+                <!-- Container 2 -->
+                <div class="gallery-item" data-page="page5">
+                    <img src="pic3.jpg" 
+                         alt="Our Memory 2" class="gallery-img" id="galleryImg2">
+                    <p class="gallery-text" id="galleryText2">
+                        <em>Your smile lights up my world. I cherish every laugh, every conversation, every second with you.</em>
+                    </p>
+                    <div class="view-more">Read more →</div>
+                </div>
+                
+                <!-- Container 3 -->
+                <div class="gallery-item" data-page="page6">
+                    <img src="pic1.jpg" 
+                         alt="Our Memory 3" class="gallery-img" id="galleryImg3">
+                    <p class="gallery-text" id="galleryText3">
+                        <em>Forever with you is all I want. You're my today, tomorrow, and always. I love you endlessly.</em>
+                    </p>
+                    <div class="view-more">Read more →</div>
+                </div>
+            </div>
+            
+            <button class="back-btn" id="backToPage2">
+                <i class="fas fa-heart"></i> Back to Our Moment
+            </button>
+        </div>
+
+        <!-- PAGES 4-6: Image Detail Pages -->
+        <div class="image-detail-page" id="page4">
+            <div class="detail-container">
+                <h2 class="detail-title">Our First Memory 💜</h2>
+                <img src="pic2.jpg" 
+                     alt="Memory 1 Detailed" class="detail-img">
+                <p class="detail-text">
+                    <em>This is where it all began, the smile on your face and the glowing too cannot fail to be noticed. I remember this moment like it was yesterday. 
+                    The way your eyes sparkled, the sound of your laughter, the feeling of pure joy. 
+                    Aaaah i really wish I could go back to this point in time to experience these days once again.
+                    Every moment since then has been a beautiful adventure with you by my side.</em>
+                </p>
+            </div>
+        </div>
+
+        <div class="image-detail-page" id="page5">
+            <div class="detail-container">
+                <h2 class="detail-title">Your beauty ✨</h2>
+                <img src="pic3.jpg" 
+                     alt="Memory 2 Detailed" class="detail-img">
+                <p class="detail-text">
+                    <em>Your smile is my favorite sight in the world, your beauty overwhelming. 
+                    I've every side of you and all of them are truly amazing ngl.Both your appearance and inner you are beautiful and amazing at the same time.
+                    I could just sit around and watch you the whole day without even tiring yk.Very greatful for having you in my life.
+                    Your laughter is contagious, personality on point not forgetting you talent my dear. You are very good at hairdressing and crocheting.There i do give you your flowers for the amazing work you do ❤️.</em>
+                </p>
+            </div>
+        </div>
+
+        <div class="image-detail-page" id="page6">
+            <div class="detail-container">
+                <h2 class="detail-title">Forever With You 🌟</h2>
+                <img src="pic1.jpg" 
+                     alt="Memory 3 Detailed" class="detail-img">
+                <p class="detail-text">
+                    <em>I don't know if you can remeber this day and how I got this picture tbh.I can remember though.Among our most amazing moments fr.
+                    You sent it to me via text on April 5th 2025 12 am 😂.I had slept off while we were chatting then i woke that morning to a paragraph telling me you were mad ata me yet smiling al over the text.You the finished telling me that you love me and that I should dream about you so bad i had already woken up 😂.
+                    Below the text is where you sent this pic.You told me to keep safe for you that day and I still keep safe from that day.
+                    Anyways thanks for all the amazing moments we've had together since the beginning.</em>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Current page state
+        let currentPage = 'page1';
+        const pageHistory = ['page1'];
+        
+        // Show confetti celebration
+        function showConfettiCelebration() {
+            const confettiContainer = document.getElementById('confettiContainer');
+            const confettiBall = document.getElementById('confettiBall');
+            
+            confettiContainer.style.display = 'flex';
+            confettiBall.style.animation = 'none';
+            void confettiBall.offsetWidth; // Trigger reflow
+            confettiBall.style.animation = 'confettiPop 2s ease-out forwards';
+            
+            // Hide after animation
+            setTimeout(() => {
+                confettiContainer.style.display = 'none';
+            }, 2000);
+            
+            // Add mini confetti effect
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const miniConfetti = document.createElement('div');
+                    miniConfetti.innerHTML = '🎉';
+                    miniConfetti.style.position = 'fixed';
+                    miniConfetti.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                    miniConfetti.style.left = Math.random() * 100 + 'vw';
+                    miniConfetti.style.top = Math.random() * 100 + 'vh';
+                    miniConfetti.style.zIndex = '9999';
+                    miniConfetti.style.opacity = '0.8';
+                    miniConfetti.style.animation = `miniConfetti ${Math.random() * 2 + 1}s ease-out forwards`;
+                    
+                    document.body.appendChild(miniConfetti);
+                    
+                    // Add mini confetti animation
+                    const style = document.createElement('style');
+                    if (!document.getElementById('miniConfettiStyle')) {
+                        style.id = 'miniConfettiStyle';
+                        style.innerHTML = `
+                            @keyframes miniConfetti {
+                                0% { transform: scale(0) rotate(0deg); opacity: 0; }
+                                50% { transform: scale(1) rotate(180deg); opacity: 1; }
+                                100% { transform: scale(0) rotate(360deg); opacity: 0; }
+                            }
+                        `;
+                        document.head.appendChild(style);
+                    }
+                    
+                    setTimeout(() => miniConfetti.remove(), 3000);
+                }, i * 50);
+            }
+        }
+
+        // Navigation system
+        function updateNavigation() {
+            const backNav = document.getElementById('backNav');
+            const homeNav = document.getElementById('homeNav');
+            
+            backNav.innerHTML = '';
+            homeNav.innerHTML = '';
+            
+            // Only show navigation if not on first page
+            if (currentPage !== 'page1') {
+                // Back to previous page button (Left side)
+                if (pageHistory.length > 1) {
+                    const backBtn = document.createElement('button');
+                    backBtn.className = 'nav-btn';
+                    backBtn.innerHTML = '<i class="fas fa-arrow-left"></i> Previous';
+                    backBtn.onclick = goBack;
+                    backNav.appendChild(backBtn);
+                }
+                
+                // Home button (Right side)
+                const homeBtn = document.createElement('button');
+                homeBtn.className = 'nav-btn';
+                homeBtn.innerHTML = '<i class="fas fa-home"></i> Back Home';
+                homeBtn.onclick = () => navigateTo('page1');
+                homeNav.appendChild(homeBtn);
+            }
+        }
+
+        // Navigate to specific page
+        function navigateTo(pageId) {
+            // Hide all pages
+            document.getElementById('page1').style.display = 'none';
+            document.getElementById('page2').style.display = 'none';
+            document.getElementById('page3').style.display = 'none';
+            document.getElementById('page4').style.display = 'none';
+            document.getElementById('page5').style.display = 'none';
+            document.getElementById('page6').style.display = 'none';
+            
+            // Show target page
+            document.getElementById(pageId).style.display = 'block';
+            
+            // Update current page and history
+            if (pageId !== currentPage) {
+                pageHistory.push(pageId);
+            }
+            currentPage = pageId;
+            
+            // Update navigation
+            updateNavigation();
+            
+            // Scroll to top on page change
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Go back to previous page
+        function goBack() {
+            if (pageHistory.length > 1) {
+                pageHistory.pop(); // Remove current page
+                const previousPage = pageHistory[pageHistory.length - 1];
+                navigateTo(previousPage);
+            }
+        }
+
+        // Animate No button to move away
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        
+        noBtn.addEventListener('mouseover', function() {
+            const x = Math.random() * (window.innerWidth - 300);
+            const y = Math.random() * (window.innerHeight - 200);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            
+            const texts = ['Are you sure? 💔', 'Think again! 💭', 'Pleeeease? 🥺', 'Try YES! 💜'];
+            noBtn.textContent = texts[Math.floor(Math.random() * texts.length)];
+        });
+
+        // Yes button click - celebration!
+        yesBtn.addEventListener('click', function() {
+            // Navigate to page2 (celebration)
+            navigateTo('page2');
+            
+            // Hide buttons on page1
+            document.querySelector('.buttons').style.display = 'none';
+            
+            // Show confetti celebration
+            showConfettiCelebration();
+            
+            // Play celebration sound
+            const audio = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-happy-crowd-laugh-464.mp3');
+            audio.play().catch(e => console.log("Audio play failed:", e));
+            
+            // Change title
+            document.title = "She Said YES! 💜";
+            
+            // Show gallery after delay
+            setTimeout(() => {
+                navigateTo('page3');
+            }, 3500);
+        });
+
+        // No button click - still leads to yes!
+        noBtn.addEventListener('click', function() {
+            yesBtn.click();
+        });
+
+        // Gallery items click to navigate to detail pages
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const targetPage = this.getAttribute('data-page');
+                navigateTo(targetPage);
+            });
+        });
+
+        // Back to page2 button
+        document.getElementById('backToPage2').addEventListener('click', function() {
+            navigateTo('page2');
+        });
+
+        // Function to customize gallery images and text
+        function customizeGallery() {
+            const images = [
+                'YOUR_IMAGE_URL_1_HERE',
+                'YOUR_IMAGE_URL_2_HERE', 
+                'YOUR_IMAGE_URL_3_HERE'
+            ];
+            
+            const messages = [
+                'Your custom love message 1 here...',
+                'Your custom love message 2 here...',
+                'Your custom love message 3 here...'
+            ];
+            
+            const detailMessages = [
+                'Your detailed message for memory 1...',
+                'Your detailed message for memory 2...',
+                'Your detailed message for memory 3...'
+            ];
+            
+            // Apply custom content to gallery
+            for (let i = 0; i < 3; i++) {
+                document.getElementById(`galleryImg${i+1}`).src = images[i];
+                document.getElementById(`galleryText${i+1}`).innerHTML = `<em>${messages[i]}</em>`;
+            }
+            
+            // Apply to detail pages
+            const detailPages = [document.getElementById('page4'), 
+                               document.getElementById('page5'), 
+                               document.getElementById('page6')];
+            
+            detailPages.forEach((page, index) => {
+                const img = page.querySelector('.detail-img');
+                const text = page.querySelector('.detail-text');
+                if (img) img.src = images[index];
+                if (text && detailMessages[index]) {
+                    text.innerHTML = `<em>${detailMessages[index]}</em>`;
+                }
+            });
+        }
+
+        // Initialize
+        updateNavigation();
+        
+        // Show page1 by default
+        navigateTo('page1');
+        
+        // Uncomment to use custom gallery content
+        // customizeGallery();
+    </script>
+</body>
+</html>
